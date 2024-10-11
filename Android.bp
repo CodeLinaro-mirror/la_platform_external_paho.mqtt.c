@@ -1,0 +1,99 @@
+genrule {
+    name: "libpaho_fileversion_h",
+    out: ["VersionInfo.h"],
+    srcs: ["src/VersionInfo.h.in"],
+    // $(out) file is created outside source tree, in build
+    cmd: "cat $(in) | sed 's/@CLIENT_VERSION@/1.3.12/g' | sed 's/@BUILD_TIMESTAMP@/ANDROID/g' > $(out)",
+}
+
+cc_defaults {
+    name: "libpaho_mqtt3_defaults",
+    generated_headers: ["libpaho_fileversion_h"],
+    srcs: [
+    // common_src
+    "src/MQTTTime.c",
+	"src/MQTTProtocolClient.c",
+	"src/Clients.c",
+	"src/utf-8.c",
+	"src/MQTTPacket.c",
+	"src/MQTTPacketOut.c",
+	"src/Messages.c",
+	"src/Tree.c",
+	"src/Socket.c",
+	"src/Log.c",
+	"src/MQTTPersistence.c",
+	"src/Thread.c",
+	"src/MQTTProtocolOut.c",
+	"src/MQTTPersistenceDefault.c",
+	"src/SocketBuffer.c",
+	"src/LinkedList.c",
+	"src/MQTTProperties.c",
+	"src/MQTTReasonCodes.c",
+	"src/Base64.c",
+	"src/SHA1.c",
+	"src/WebSocket.c",
+    "src/Proxy.c",
+    // IF (NOT PAHO_HIGH_PERFORMANCE)
+	"src/StackTrace.c",
+	"src/Heap.c",
+    ],
+
+    local_include_dirs: [
+        "src",
+    ],
+    export_include_dirs:["src"],
+
+    cflags: [
+        "-Wno-unused-parameter",
+        "-Wno-sign-compare",
+    ],
+}
+
+// asynchronous with SSL/TLS support
+cc_library_shared {
+    name: "libpaho-mqtt3as",
+    defaults: ["libpaho_mqtt3_defaults"],
+    vendor:true,
+    cflags: [
+        "-DOPENSSL"
+    ],
+    shared_libs: [
+        "libcrypto",
+        "libssl",
+        "libdl",
+        "libz"
+    ],
+    srcs: [
+        "src/MQTTVersion.c",
+        "src/MQTTAsync.c",
+        "src/MQTTAsyncUtils.c",
+        "src/SSLSocket.c",
+    ],
+
+    export_include_dirs:["src"],
+    local_include_dirs:["src"]
+}
+
+cc_library_shared {
+    name: "libpaho-mqtt3as-high-perf",
+    defaults: ["libpaho_mqtt3_defaults"],
+    vendor:true,
+    cflags: [
+        "-DOPENSSL",
+        "-DPAHO_HIGH_PERFORMANCE=TRUE",
+    ],
+    shared_libs: [
+        "libcrypto",
+        "libssl",
+        "libdl",
+        "libz"
+    ],
+    srcs: [
+        "src/MQTTVersion.c",
+        "src/MQTTAsync.c",
+        "src/MQTTAsyncUtils.c",
+        "src/SSLSocket.c",
+    ],
+    export_include_dirs :["src"],
+    local_include_dirs:["src"]
+}

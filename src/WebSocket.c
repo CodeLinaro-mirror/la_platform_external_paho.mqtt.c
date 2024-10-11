@@ -121,7 +121,7 @@ static void uuid_generate( uuid_t out )
 }
 
 /** @brief converts a uuid to a string */
-static void uuid_unparse( uuid_t uu, char *out )
+/*static void uuid_unparse( uuid_t uu, char *out )
 {
 	int i;
 	for ( i = 0; i < 16; ++i )
@@ -134,7 +134,7 @@ static void uuid_unparse( uuid_t uu, char *out )
 		out += sprintf( out, "%02x", uu[i] );
 	}
 	*out = '\0';
-}
+}*/
 #endif /* else if defined(USE_LIBUUID) */
 #endif /* if !(defined(_WIN32) || defined(_WIN64)) */
 

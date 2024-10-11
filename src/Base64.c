@@ -14,6 +14,12 @@
  *    Keith Holman - initial implementation and documentation
  *******************************************************************************/
 
+/**************************************************************
+ * ​​​​​Changes from Qualcomm Innovation Center, Inc. are provided under the following license:
+ * Copyright (c) Qualcomm Technologies, Inc.
+ * All rights reserved
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ **************************************************************/
 #include "Base64.h"
 
 #if defined(_WIN32) || defined(_WIN64)
@@ -43,46 +49,24 @@ b64_size_t Base64_encode( char *out, b64_size_t out_len, const b64_data_t *in, b
 #include <openssl/bio.h>
 #include <openssl/evp.h>
 static b64_size_t Base64_encodeDecode(
-	char *out, b64_size_t out_len, const char *in, b64_size_t in_len, int encode )
+	char *out, size_t out_len, const char *in, b64_size_t in_len, int encode )
 {
 	b64_size_t ret = 0u;
-	if ( in_len > 0u )
+
+	if (encode)
 	{
-		int rv;
-		BIO *bio, *b64, *b_in, *b_out;
+		ret = EVP_EncodeBlock((unsigned char *)out, (unsigned char *)in, in_len);
 
-		b64 = BIO_new(BIO_f_base64());
-		bio = BIO_new(BIO_s_mem());
-		b64 = BIO_push(b64, bio);
-		BIO_set_flags(b64, BIO_FLAGS_BASE64_NO_NL); /* ignore new-lines */
+		out_len=ret;
 
-		if ( encode )
-		{
-			b_in = bio;
-			b_out = b64;
-		}
-		else
-		{
-			b_in = b64;
-			b_out = bio;
-		}
-
-		rv = BIO_write(b_out, in, (int)in_len);
-		BIO_flush(b_out); /* indicate end of encoding */
-
-		if ( rv > 0 )
-		{
-			rv = BIO_read(b_in, out, (int)out_len);
-			if ( rv > 0 )
-			{
-				ret = (b64_size_t)rv;
-				if ( out_len > ret )
-					out[ret] = '\0';
-			}
-		}
-
-		BIO_free_all(b64);  /* free all used memory */
 	}
+	else
+	{
+        ret = EVP_DecodeBase64((unsigned char *)out, &out_len,out_len, (unsigned char *)in,in_len );
+    }
+
+
+
 	return ret;
 }
 

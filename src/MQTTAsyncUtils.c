@@ -15,6 +15,13 @@
  *    Sven Gambel - add generic proxy support
  *******************************************************************************/
 
+/**************************************************************
+ * ​​​​​Changes from Qualcomm Innovation Center, Inc. are provided under the following license:
+ * Copyright (c) Qualcomm Technologies, Inc.
+ * All rights reserved
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ **************************************************************/
+
 #include <stdlib.h>
 #include <string.h>
 #if !defined(_WIN32) && !defined(_WIN64)
@@ -1823,8 +1830,6 @@ thread_return_type WINAPI MQTTAsync_sendThread(void* n)
 #if defined(OPENSSL)
 #if OPENSSL_VERSION_NUMBER < 0x1010000fL
 	ERR_remove_state(0);
-#else
-	OPENSSL_thread_stop();
 #endif
 #endif
 
@@ -2332,8 +2337,6 @@ thread_return_type WINAPI MQTTAsync_receiveThread(void* n)
 #if defined(OPENSSL)
 #if OPENSSL_VERSION_NUMBER < 0x1010000fL
 	ERR_remove_state(0);
-#else
-	OPENSSL_thread_stop();
 #endif
 #endif
 

@@ -16,6 +16,13 @@
  *******************************************************************************/
 
 
+/**************************************************************
+ * ​​​​​Changes from Qualcomm Innovation Center, Inc. are provided under the following license:
+ * Copyright (c) Qualcomm Technologies, Inc.
+ * All rights reserved
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ **************************************************************/
+
 #if !defined(HEAP_H)
 #define HEAP_H
 
@@ -38,7 +45,7 @@
  * @param x the size of the item to be allocated
  * @return the pointer to the item allocated, or NULL
  */
-#define malloc(x) mymalloc(__FILE__, __LINE__, x)
+//#define malloc(x) mymalloc(__FILE__, __LINE__, x)
 
 /**
  * redefines realloc to use "myrealloc" so that heap allocation can be tracked
@@ -46,13 +53,13 @@
  * @param b the new size of the item
  * @return the new pointer to the heap item
  */
-#define realloc(a, b) myrealloc(__FILE__, __LINE__, a, b)
+//#define realloc(a, b) myrealloc(__FILE__, __LINE__, a, b)
 
 /**
  * redefines free to use "myfree" so that heap allocation can be tracked
  * @param x the pointer to the item to be freed
  */
-#define free(x) myfree(__FILE__, __LINE__, x)
+//#define free(x) myfree(__FILE__, __LINE__, x)
 
 #endif
 
